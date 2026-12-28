@@ -169,7 +169,10 @@ export const AppLayout: React.FC = () => {
                   onClick={handleToggleApiError}
                   title="Toggle simulated 503 API error"
                 >
-                  <span className="status-dot" aria-hidden="true" />
+                  <span
+                    className={`status-dot ${apiSimulation.simulateError ? 'fault' : 'ok'}`}
+                    aria-hidden="true"
+                  />
                   <span>{apiSimulation.simulateError ? '503 On' : 'API OK'}</span>
                 </button>
               )}
@@ -187,29 +190,31 @@ export const AppLayout: React.FC = () => {
 
           {breadcrumbs.length > 0 && (
             <div className="breadcrumb-bar" aria-label="Breadcrumb">
-              <Link to="/dashboard" className="breadcrumb-link">
-                Home
-              </Link>
-              {breadcrumbs.map((crumb) => (
-                <React.Fragment key={crumb.to}>
-                  <ChevronRight size={12} className="breadcrumb-sep" />
-                  {crumb.isLast ? (
-                    <span className="breadcrumb-current">{crumb.label}</span>
-                  ) : (
-                    <Link to={crumb.to} className="breadcrumb-link">
-                      {crumb.label}
-                    </Link>
-                  )}
-                </React.Fragment>
-              ))}
-              {location.search && (
-                <span className="breadcrumb-query mono-dim">{location.search}</span>
-              )}
+              <div className="breadcrumb-bar-inner">
+                <Link to="/dashboard" className="breadcrumb-link">
+                  Home
+                </Link>
+                {breadcrumbs.map((crumb) => (
+                  <React.Fragment key={crumb.to}>
+                    <ChevronRight size={12} className="breadcrumb-sep" />
+                    {crumb.isLast ? (
+                      <span className="breadcrumb-current">{crumb.label}</span>
+                    ) : (
+                      <Link to={crumb.to} className="breadcrumb-link">
+                        {crumb.label}
+                      </Link>
+                    )}
+                  </React.Fragment>
+                ))}
+                {location.search && (
+                  <span className="breadcrumb-query mono-dim">{location.search}</span>
+                )}
+              </div>
             </div>
           )}
         </header>
 
-        <main className="main-content">
+        <main className="content-area">
           <Outlet />
         </main>
       </div>
